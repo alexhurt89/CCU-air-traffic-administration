@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Union Air Traffic Administration</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0b1a2a;
+            color: #e6edf3;
+        }
+
+        header {
+            background-color: #132f4c;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #1f6feb;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header h2 {
+            margin: 5px 0 0;
+            font-weight: normal;
+            font-size: 16px;
+            color: #9fb3c8;
+        }
+
+        nav {
+            background-color: #0f2740;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #9fb3c8;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        .container {
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .alert {
+            background-color: #3a1f1f;
+            border-left: 5px solid #ff4d4d;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            border-bottom: 2px solid #1f6feb;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #132f4c;
+            margin: 10px 0;
+            padding: 15px;
+            border-left: 5px solid #1f6feb;
+        }
+
+        .status-board {
+            background-color: #08121f;
+            padding: 15px;
+            border: 1px solid #1f6feb;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #1f6feb;
+        }
+
+        .status-ok { color: #3fb950; }
+        .status-limited { color: #f2cc60; }
+        .status-restricted { color: #ff7b72; }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #132f4c;
+            margin-top: 40px;
+            font-size: 12px;
+            color: #9fb3c8;
+        }
+
+        /* LOGIN MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background-color: #132f4c;
+            margin: 10% auto;
+            padding: 25px;
+            width: 300px;
+            border: 2px solid #1f6feb;
+            text-align: center;
+        }
+
+        .modal input {
+            width: 90%;
+            padding: 8px;
+            margin: 8px 0;
+            border: none;
+        }
+
+        .modal button {
+            padding: 10px 15px;
+            background-color: #1f6feb;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            color: #ff7b72;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Union Air Traffic Administration</h1>
+    <h2>Centralized Council of Union — Airspace Command Division</h2>
+</header>
+
+<nav>
+    <a onclick="openLogin()">Login Portal</a>
+    <a href="#">Home</a>
+    <a href="#">Flight Status</a>
+    <a href="#">Directives</a>
+    <a href="#">Security Protocols</a>
+</nav>
+
+<div class="container">
+
+    <div class="alert">
+        <strong>⚠ National Airspace Directive 47-B:</strong><br>
+        All international flights restricted. Unauthorized travel will be intercepted.
+    </div>
+
+    <div class="section">
+        <h3>Approved Destinations</h3>
+        <ul>
+            <li><strong>Camerali</strong> — Full travel permitted.</li>
+            <li><strong>Tzedekia (Capitol Only)</strong> — Capital access only.</li>
+            <li><strong>Cynthra</strong> — Limited flights permitted.</li>
+            <li><strong>The Capitalist Reunion of China</strong> — Diplomatic/economic flights only.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Live Airspace Status</h3>
+        <div class="status-board">
+            <div class="status-item"><span>Camerali</span><span class="status-ok">Operational</span></div>
+            <div class="status-item"><span>Tzedekia</span><span class="status-limited">Restricted</span></div>
+            <div class="status-item"><span>Cynthra</span><span class="status-limited">Limited</span></div>
+            <div class="status-item"><span>Capitalist Reunion of China</span><span class="status-limited">Diplomatic Only</span></div>
+            <div class="status-item"><span>All Others</span><span class="status-restricted">Closed</span></div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © Union Air Traffic Administration — Centralized Council of Union
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLogin()">&times;</span>
+        <h3>Authorized Personnel Login</h3>
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+        <br>
+        <button onclick="fakeLogin()">Access System</button>
+        <p id="loginMessage"></p>
+    </div>
+</div>
+
+<script>
+    function openLogin() {
+        document.getElementById("loginModal").style.display = "block";
+    }
+
+    function closeLogin() {
+        document.getElementById("loginModal").style.display = "none";
+    }
+
+    function fakeLogin() {
+        document.getElementById("loginMessage").innerText = "Access Denied — Clearance Level Insufficient";
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById("loginModal");
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
